@@ -3,13 +3,13 @@ import { Reveal } from "./Reveal";
 /*
  * Featured case study — Sevaco.
  * Every number below comes from the Sevaco campaigns in Meta Ads Manager
- * (Oct–Nov 2026, pulled 25 Nov 2026). Update them when the campaign closes on 30 Nov.
+ * (13 Oct to 25 Dec 2026, pulled 27 Dec 2026, after the last install ads ended).
  */
 // The cost per install is the headline proof, so it gets its own card (see CostCard).
 type Stat = { value: string; label: string; sub: string; vs?: { theirs: string; gap: string } };
 
 const stats: Stat[] = [
-  { value: "1,823", label: "App installs", sub: "in under three weeks of install ads" },
+  { value: "4,806", label: "App installs", sub: "from install ads, 1 Nov to 25 Dec" },
   {
     value: "₹17",
     label: "Per 1,000 views",
@@ -35,9 +35,9 @@ const delivered = [
   "Reel contest",
 ];
 
-/* ₹4.64 against the ₹20 India starting rate, drawn to scale so the gap is the point. */
+/* ₹3.75 against the ₹20 India starting rate, drawn to scale so the gap is the point. */
 function CostCard() {
-  const ours = 4.64;
+  const ours = 3.75;
   const typical = 20;
   return (
     <div className="flex h-full flex-col justify-between rounded-2xl bg-honey p-6 text-ink md:p-8">
@@ -47,11 +47,11 @@ function CostCard() {
           className="mt-3 font-display font-semibold leading-none tracking-[-0.03em]"
           style={{ fontSize: "clamp(3.5rem, 8vw, 6.5rem)" }}
         >
-          ₹4.64
+          ₹3.75
         </p>
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="rounded-full bg-ink px-4 py-1.5 font-display text-2xl font-semibold tracking-[-0.02em] text-honey md:text-3xl">
-            77% less
+            81% less
           </span>
           <span className="text-[15px] font-medium">than what most apps in India pay</span>
         </p>
@@ -61,7 +61,7 @@ function CostCard() {
         <div>
           <div className="flex justify-between text-[12px] font-semibold">
             <span>Edibee for Sevaco</span>
-            <span>₹4.64</span>
+            <span>₹3.75</span>
           </div>
           <div className="mt-1.5 h-3 rounded-full bg-ink/10">
             <div className="h-3 rounded-full bg-ink" style={{ width: `${(ours / typical) * 100}%` }} />
@@ -91,13 +91,12 @@ export function CaseStudy() {
             className="mt-4 max-w-4xl font-display font-semibold leading-[0.95] tracking-tightest"
             style={{ fontSize: "clamp(2.2rem, 4.6vw, 4rem)" }}
           >
-            <span className="text-honey">₹4.64</span> per app install. Most apps in India pay
+            <span className="text-honey">₹3.75</span> per app install. Most apps in India pay
             ₹20 or more<span className="text-honey">.</span>
           </h2>
           <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-offwhite/70 md:text-base">
             Sevaco, a Goa app for posting everyday tasks, had gone quiet during a funding delay.
-            They didn't want just reels. They wanted a real campaign. So we ran all of it for two
-            months, from the founder's story to the ads that put the app on phones.
+            They didn't want just reels. They wanted a real campaign. So we ran all of it, from the founder's story to the ads that put the app on phones.
           </p>
         </Reveal>
 
@@ -145,7 +144,7 @@ export function CaseStudy() {
               ))}
             </ul>
             <p className="mt-6 text-[12px] leading-relaxed text-offwhite/40">
-              Sevaco figures from Meta Ads Manager, Oct–Nov 2026. India benchmarks:{" "}
+              Sevaco figures from Meta Ads Manager, Oct–Dec 2026. India benchmarks:{" "}
               <a
                 href="https://vmobify.com/blog/app-install-cost-india"
                 target="_blank"

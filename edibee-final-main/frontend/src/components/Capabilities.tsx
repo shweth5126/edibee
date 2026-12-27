@@ -15,7 +15,7 @@ const caps: Cap[] = [
   },
   {
     name: "Meta ads",
-    proof: "₹4.64 per install. Our own reel reached 41,552 people for ₹74.",
+    proof: "₹3.75 per install. Our own reel reached 41,552 people for ₹74.",
     where: "Sevaco · Edibee",
   },
   {

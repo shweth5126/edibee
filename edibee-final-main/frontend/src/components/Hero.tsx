@@ -6,8 +6,8 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 const stats = [
   { value: "2M+", label: "Views generated" },
-  { value: "1,800+", label: "App installs driven" },
-  { value: "7L+", label: "Ad impressions" },
+  { value: "4,800+", label: "App installs driven" },
+  { value: "9.6L+", label: "Ad impressions" },
   { value: "50+", label: "Projects delivered" },
 ];
 

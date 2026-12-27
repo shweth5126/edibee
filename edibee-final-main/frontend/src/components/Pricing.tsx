@@ -4,7 +4,7 @@ import { Check, Star, MessageCircle, ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 /**
- * Pricing — "Creator" vs "Brand" package sets (toggle), prices hidden by design,
+ * Pricing — "Creator" vs "Brand" package sets (toggle), only the ₹30,000 starting price is shown,
  * every CTA opens WhatsApp. Below the packages: à-la-carte single-project options.
  * Edit the `CREATOR`, `BRAND` and `PROJECTS` arrays — plain data, no other config.
  */
@@ -100,13 +100,13 @@ const BRAND: Plan[] = [
   },
 ];
 
-const PROJECTS: { name: string; from: string }[] = [
-  { name: "Cinematography / Video Shoot", from: "from ₹8,000 / day" },
-  { name: "Video Editing", from: "from ₹1,500 / video" },
-  { name: "Motion Graphics & Animation", from: "from ₹3,000" },
-  { name: "Product & Brand Photography", from: "from ₹5,000" },
-  { name: "Thumbnail Design", from: "from ₹400" },
-  { name: "Scriptwriting & Hooks", from: "from ₹800" },
+const PROJECTS: { name: string }[] = [
+  { name: "Cinematography / Video Shoot" },
+  { name: "Video Editing" },
+  { name: "Motion Graphics & Animation" },
+  { name: "Product & Brand Photography" },
+  { name: "Thumbnail Design" },
+  { name: "Scriptwriting & Hooks" },
 ];
 
 type Segment = "creator" | "brand";
@@ -199,7 +199,7 @@ function PlanCard({
 }
 
 export function Pricing() {
-  const [segment, setSegment] = useState<Segment>("creator");
+  const [segment, setSegment] = useState<Segment>("brand");
   const plans = segment === "creator" ? CREATOR : BRAND;
 
   return (
@@ -231,6 +231,9 @@ export function Pricing() {
               quote is built around <em className="not-italic font-semibold text-ink">your</em> requirements,
               not a fixed menu. Tell us what you're building and we'll price around it.
             </p>
+            <p className="mt-6 font-display text-xl font-semibold tracking-tight text-ink md:text-2xl">
+              Packages start at ₹30,000.
+            </p>
             <a
               href={wa("Hi Edibee, I'd like a custom pricing quote for my brand.")}
               target="_blank"
@@ -259,7 +262,7 @@ export function Pricing() {
         {/* segment toggle */}
         <div className="mb-12 mt-8 flex justify-center md:mb-14">
           <div className="inline-flex rounded-full border border-black/10 bg-paper p-1">
-            {(["creator", "brand"] as Segment[]).map((s) => (
+            {(["brand", "creator"] as Segment[]).map((s) => (
               <button
                 key={s}
                 type="button"
@@ -295,7 +298,7 @@ export function Pricing() {
                 Just need one thing?
               </h3>
               <p className="mt-2 text-sm text-charcoal/80">
-                One-off work, priced per project. Indicative starting rates — final quote on a call.
+                One-off work, quoted per project. Tap one and tell us what you need on WhatsApp.
               </p>
             </div>
 
@@ -311,7 +314,6 @@ export function Pricing() {
                 >
                   <span>
                     <span className="block text-sm font-semibold text-ink">{p.name}</span>
-                    <span className="block text-xs text-charcoal/75">{p.from}</span>
                   </span>
                   <MessageCircle
                     className="h-4 w-4 flex-shrink-0 text-charcoal/75 transition-colors duration-300 group-hover:text-honey"

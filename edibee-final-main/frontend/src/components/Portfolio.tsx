@@ -73,6 +73,21 @@ function VideoTile({ item }: { item: Item }) {
   const [muted, setMuted] = useState(true);
   const slug = item.name.toLowerCase().replace(/\s+/g, "-");
 
+  // Give the video its file only when it's about to be seen, so phones don't download every film up front.
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Autoplay (muted, looped) while on screen on every device; pause when away.
   useEffect(() => {
     const el = wrapRef.current;
@@ -91,7 +106,7 @@ function VideoTile({ item }: { item: Item }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [near]);
 
   const togglePlay = () => {
     const v = videoRef.current;
@@ -122,13 +137,12 @@ function VideoTile({ item }: { item: Item }) {
       >
         <video
           ref={videoRef}
-          src={item.video}
+          src={near ? item.video : undefined}
           poster={item.poster}
-          autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           className="h-full w-full object-cover"
         />
 
