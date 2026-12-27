@@ -128,18 +128,24 @@ export function Footer() {
 /* ─────────────────────────────────────────────────────────── */
 /*  Inline contact form — Web3Forms (emails submissions to us)  */
 /* ─────────────────────────────────────────────────────────── */
+const BUSINESSES = ["Cafe or restaurant", "Shop or showroom", "Gym or fitness", "Salon or beauty", "Real estate", "Startup or app", "Creator or personal brand", "Event", "Other"];
+const BUDGETS = ["₹30,000 to ₹50,000", "₹50,000 to ₹1 lakh", "Above ₹1 lakh", "One-off project", "Not sure yet"];
+
 type FormState = "idle" | "sending" | "sent" | "error";
 
 function ContactForm() {
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [business, setBusiness] = useState("");
+  const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
   const [botcheck, setBotcheck] = useState(""); // honeypot
   const [state, setState] = useState<FormState>("idle");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || state === "sending") return;
+    if (!phone || state === "sending") return;
     if (botcheck) return; // bot filled the honeypot
 
     setState("sending");
@@ -152,7 +158,10 @@ function ContactForm() {
           subject: `New project enquiry${name ? ` — ${name}` : ""}`,
           from_name: "Edibee website",
           name,
-          email,
+          whatsapp: phone,
+          ...(email && { email }),
+          business: business || "Not given",
+          budget: budget || "Not given",
           message,
         }),
       });
@@ -160,7 +169,10 @@ function ContactForm() {
       if (data.success) {
         setState("sent");
         setName("");
+        setPhone("");
         setEmail("");
+        setBusiness("");
+        setBudget("");
         setMessage("");
       } else {
         setState("error");
@@ -187,13 +199,23 @@ function ContactForm() {
     >
       <Field label="Name" testId="footer-name" value={name} onChange={setName} type="text" />
       <Field
-        label="Email"
+        label="WhatsApp number"
+        testId="footer-phone-input"
+        value={phone}
+        onChange={setPhone}
+        type="tel"
+        digits={10}
+        required
+      />
+      <Field
+        label="Email (optional)"
         testId="footer-email-input"
         value={email}
         onChange={setEmail}
         type="email"
-        required
       />
+      <Pick label="Type of business" testId="footer-business" value={business} onChange={setBusiness} options={BUSINESSES} />
+      <Pick label="Monthly budget" testId="footer-budget" value={budget} onChange={setBudget} options={BUDGETS} />
       <Field
         label="What's the project?"
         testId="footer-message"
@@ -227,12 +249,48 @@ function ContactForm() {
   );
 }
 
+function Pick({
+  label,
+  value,
+  onChange,
+  options,
+  testId,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: string[];
+  testId: string;
+}) {
+  return (
+    <label className="group relative block">
+      <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-ink/45 transition-colors duration-300 group-focus-within:text-ink">
+        {label}
+      </span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        data-testid={testId}
+        className={`w-full border-0 border-b border-ink/15 bg-transparent py-1.5 font-display text-lg outline-none transition-colors duration-300 focus:border-honey md:text-xl ${value ? "text-ink" : "text-ink/45"}`}
+      >
+        <option value="">Choose one</option>
+        {options.map((o) => (
+          <option key={o} value={o} className="text-ink">
+            {o}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 function Field({
   label,
   value,
   onChange,
   type = "text",
   required = false,
+  digits,
   testId,
 }: {
   label: string;
@@ -240,6 +298,7 @@ function Field({
   onChange: (v: string) => void;
   type?: string;
   required?: boolean;
+  digits?: number; // fewest digits allowed, for phone numbers
   testId: string;
 }) {
   return (
@@ -250,7 +309,12 @@ function Field({
       <input
         type={type}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => {
+          const v = e.target.value;
+          const short = digits && v.replace(/\D/g, "").length < digits;
+          e.target.setCustomValidity(v && short ? `Enter a number with at least ${digits} digits` : "");
+          onChange(v);
+        }}
         required={required}
         data-testid={testId}
         className="w-full border-0 border-b border-ink/15 bg-transparent py-1.5 font-display text-lg text-ink placeholder-ink/30 outline-none transition-colors duration-300 focus:border-honey md:text-xl"
